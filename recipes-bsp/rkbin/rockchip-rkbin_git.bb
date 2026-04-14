@@ -3,7 +3,7 @@ LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=11e3673115959bf596feaaa6ea7ce9a5"
 
 SRC_URI = "git://github.com/rockchip-linux/rkbin;protocol=https;branch=master"
-SRCREV = "7c35e21a8529b3758d1f051d1a5dc62aae934b2b"
+SRCREV = "74213af1e952c4683d2e35952507133b61394862"
 
 PROVIDES += "trusted-firmware-a"
 PROVIDES += "optee-os"
@@ -18,6 +18,7 @@ COMPATIBLE_MACHINE = "^$"
 COMPATIBLE_MACHINE:rk3308 = "rk3308"
 COMPATIBLE_MACHINE:rk3566 = "rk3566"
 COMPATIBLE_MACHINE:rk3568 = "rk3568"
+COMPATIBLE_MACHINE:rk3576 = "rk3576"
 COMPATIBLE_MACHINE:rk3588s = "rk3588s"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
@@ -66,6 +67,18 @@ do_deploy:rk3568() {
 	install -m 644 ${S}/bin/rk35/rk3568_bl32_v*.bin ${DEPLOYDIR}/tee-rk3568.bin
 	# Prebuilt U-Boot TPL (DDR init)
 	install -m 644 ${S}/bin/rk35/${DDRBIN_FILE} ${DEPLOYDIR}/ddr-rk3568.bin
+}
+
+DDRBIN_VERS:rk3576 ?= "v1.09"
+DDRBIN_FILE:rk3576 ?= "rk3576_ddr_lp4_2112MHz_lp5_2736MHz_${DDRBIN_VERS}.bin"
+
+do_deploy:rk3576() {
+	# Prebuilt TF-A
+	install -m 644 ${S}/bin/rk35/rk3576_bl31_v*.elf ${DEPLOYDIR}/bl31-rk3576.elf
+	# Prebuilt OPTEE-OS
+	install -m 644 ${S}/bin/rk35/rk3576_bl32_v*.bin ${DEPLOYDIR}/tee-rk3576.bin
+	# Prebuilt U-Boot TPL (DDR init)
+	install -m 644 ${S}/bin/rk35/${DDRBIN_FILE} ${DEPLOYDIR}/ddr-rk3576.bin
 }
 
 DDRBIN_VERS:rk3588s ?= "v1.18"
