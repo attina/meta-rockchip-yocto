@@ -14,6 +14,7 @@ IMAGE_TYPES += "rockchip-update-img"
 IMAGE_TYPEDEP:rockchip-update-img = "ext4"
 do_image_rockchip_update_img[depends] += " \
     u-boot-tools-native:do_populate_sysroot \
+    rockchip-rkbin-loader:do_deploy \
     rockchip-rkbin-native:do_populate_sysroot \
     rockchip-tools-native:do_populate_sysroot \
     virtual/bootloader:do_deploy \
