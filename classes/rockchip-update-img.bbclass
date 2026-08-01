@@ -30,7 +30,7 @@ IMAGE_CMD:rockchip-update-img () {
     INITIAL_ENV="${DEPLOY_DIR_IMAGE}/u-boot-initial-env"
 
     # --- 2. Extract DTB filename from KERNEL_DEVICETREE ---
-    # KERNEL_DEVICETREE usually contains 'rockchip/name.dtb'. 
+    # KERNEL_DEVICETREE usually contains 'rockchip/name.dtb'.
     # We take the first one and get the basename.
     DTB_CONF_PATH=$(echo ${KERNEL_DEVICETREE} | awk '{print $1}')
     DTB_NAME=$(basename $DTB_CONF_PATH)
@@ -57,7 +57,7 @@ EOF
     mkenvimage -s 0x8000 -p 0x00 -o env.img uboot_env.txt
 
     # --- 4. Create parameter.txt (GPT & WIC Compatible) ---
-    # Layout (Sectors): 
+    # Layout (Sectors):
     # uboot:  0xFC0 size @ 0x1000 (Ends at 0x1FC0)
     # venv:   0x40 size  @ 0x1FC0 (Matches 0x3f8000 offset)
     # rootfs: Starts at 0x8000 (16MB offset)
