@@ -14,8 +14,8 @@ KERNEL_FEATURES:append:rk3576 = " bsp/rockchip/remove-non-rockchip-arch-arm64.sc
 KERNEL_CLASSES += "kernel-fit-extra-artifacts"
 KERNEL_IMAGETYPE ?= "Image.gz"
 
-PREFERRED_PROVIDER_trusted-firmware-a = "rockchip-rkbin-tf-a"
-PREFERRED_PROVIDER_optee-os = "rockchip-rkbin-optee-os"
+PREFERRED_PROVIDER_trusted-firmware-a = "rockchip-rkbin"
+PREFERRED_PROVIDER_optee-os = "rockchip-rkbin"
 
 UBOOT_SUFFIX ?= "itb"
 UBOOT_ENTRYPOINT ?= "0x40200000"
@@ -30,4 +30,3 @@ TFA_BUILD_TARGET = "bl31"
 ENABLE_STATELESS_VPU_GST ?= "1"
 
 SERIAL_CONSOLES = "1500000;ttyS0"
-
